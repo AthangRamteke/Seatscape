@@ -3,65 +3,13 @@
 // functions, so swapping them for real `fetch('/api/...')` calls later
 // changes nothing in the viewer.
 import { buildLayout } from './layout'
-import type { BlockDef, EventInfo, SeatStatus, VenueConfig } from './types'
+import type { EventInfo, SeatStatus, VenueConfig } from './types'
+import venueJson from './venues/marine-drive-oval.json'
 
 const delay = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-function makeBlocks(): BlockDef[] {
-  const stands = [
-    { id: 'N', name: 'North Stand', start: -45 },
-    { id: 'E', name: 'East Stand', start: 45 },
-    { id: 'S', name: 'South Stand', start: 135 },
-    { id: 'W', name: 'West Stand (Pavilion End)', start: 225 },
-  ]
-  const blocks: BlockDef[] = []
-  for (const [tierIdx, tierId] of ['L', 'U'].entries()) {
-    let n = 1
-    for (const s of stands) {
-      for (let k = 0; k < 4; k++) {
-        const id = `${tierIdx + 1}${String(n++).padStart(2, '0')}`
-        const middle = k === 1 || k === 2
-        let categoryId: string
-        if (tierId === 'L') {
-          categoryId = s.id === 'W' && middle ? 'pavilion' : s.id === 'E' || s.id === 'W' ? 'lower-square' : 'lower-straight'
-        } else {
-          categoryId = s.id === 'W' && middle ? 'pavilion-upper' : 'upper'
-        }
-        blocks.push({
-          id,
-          name: `Block ${id}`,
-          stand: s.name,
-          tierId,
-          startDeg: s.start + k * 22.5,
-          endDeg: s.start + (k + 1) * 22.5,
-          categoryId,
-        })
-      }
-    }
-  }
-  return blocks
-}
-
-const DEMO_VENUE: VenueConfig = {
-  id: 'demo-arena',
-  name: 'Seatscape Demo Arena',
-  city: 'Mumbai',
-  field: { a: 74, b: 66, boundaryA: 66, boundaryB: 58 },
-  seatPitch: 0.56,
-  aisleDeg: 1.6,
-  tiers: [
-    { id: 'L', label: 'Lower Tier', innerA: 74, innerB: 66, baseHeight: 1.6, rows: 20, rowDepth: 0.85, riser: 0.42 },
-    { id: 'U', label: 'Upper Tier', innerA: 93, innerB: 85, baseHeight: 14, rows: 16, rowDepth: 0.9, riser: 0.56 },
-  ],
-  categories: [
-    { id: 'pavilion', label: 'Pavilion', price: 4500, color: '#b8862b' },
-    { id: 'lower-square', label: 'Lower · Square', price: 2200, color: '#b3242b' },
-    { id: 'lower-straight', label: 'Lower · Straight', price: 1800, color: '#c8343a' },
-    { id: 'pavilion-upper', label: 'Pavilion Upper', price: 1500, color: '#7a5a1f' },
-    { id: 'upper', label: 'Upper Tier', price: 900, color: '#1f4fa0' },
-  ],
-  blocks: makeBlocks(),
-}
+// The venue lives in a JSON file so the Blender shell builder reads exactly the same numbers.
+const DEMO_VENUE = venueJson as VenueConfig
 
 const DEMO_EVENT: EventInfo = {
   id: 'demo-match-1',

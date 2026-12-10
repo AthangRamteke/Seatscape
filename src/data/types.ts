@@ -43,6 +43,8 @@ export interface VenueConfig {
   tiers: TierDef[]
   categories: CategoryDef[]
   blocks: BlockDef[]
+  /** Optional Blender-built stadium shell (GLB). Without it the shell is generated in code. */
+  shell?: { url: string }
 }
 
 export interface EventInfo {

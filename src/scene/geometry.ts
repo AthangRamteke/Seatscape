@@ -119,7 +119,7 @@ export function buildBlockHitArea(tier: TierDef, startDeg: number, endDeg: numbe
 
 /** Glazed concourse bands on the outer facade (glow at night). */
 export function buildFacadeGlass(tier: TierDef) {
-  const d = tierDepth(tier) + 0.12
+  const d = tierDepth(tier) + 0.42 // just outside the Blender facade (generated facade is 0.3 m further in)
   return new StripBuilder()
     .strip(0, TAU, 360, at(tier, d, 6.8), at(tier, d, 3.2))
     .strip(0, TAU, 360, at(tier, d, 12.2), at(tier, d, 10.8))

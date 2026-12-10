@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "venue": "marine-drive-oval",
+  "groups": {
+    "stands": {
+      "ao": "stands_ao.jpg",
+      "gi": "stands_gi.jpg",
+      "giScale": 0.2076
+    },
+    "facade": {
+      "ao": "facade_ao.jpg",
+      "gi": "facade_gi.jpg",
+      "giScale": 0.3386
+    },
+    "roof": {
+      "ao": "roof_ao.jpg",
+      "gi": "roof_gi.jpg",
+      "giScale": 0.228
+    }
+  }
+}

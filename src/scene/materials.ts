@@ -188,6 +188,34 @@ function patch(mat: THREE.MeshStandardMaterial, kind: SurfaceKind, opts: Surface
 }
 
 /**
+ * Non-hook version for code that builds many materials at once (the Blender
+ * shell). `onReady` runs when the textures arrive; call `dispose` when done.
+ */
+export function createSurfaceMaterial(
+  kind: SurfaceKind,
+  opts: SurfaceOptions,
+  params: THREE.MeshStandardMaterialParameters,
+  quality: Quality,
+  onReady: () => void,
+) {
+  const mat = new THREE.MeshStandardMaterial(params)
+  const { set, sync } = patch(mat, kind, opts, quality)
+  const cb = () => {
+    sync()
+    onReady()
+  }
+  if (set.ready) sync()
+  set.listeners.add(cb)
+  return {
+    mat,
+    dispose() {
+      set.listeners.delete(cb)
+      mat.dispose()
+    },
+  }
+}
+
+/**
  * A MeshStandardMaterial with a triplanar texture of `kind` layered on top.
  * `params` are ordinary material settings (vertexColors, roughness, side ...).
  */

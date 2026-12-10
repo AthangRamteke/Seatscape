@@ -14,7 +14,8 @@ Open http://localhost:5173
 
 ## What works
 
-- Procedural cricket stadium (2 tiers, 32 blocks, ~34,000 individually addressable seats), field, pitch, roof, floodlights, surroundings
+- Demo venue **Marine Drive Oval** (fictional name; bowl proportions from a compact Mumbai cricket ground, field ~141 m across per OpenStreetMap): 2 tiers, 32 blocks, ~33,000 individually addressable seats
+- Stadium building made in **Blender** from the same venue file, with baked soft shadows and daylight bounce (`blender/`); falls back to the code-generated building if it can't load
 - Hover a block for its price and availability; click it (in 3D or the side panel) to fly in
 - Seat colours: green available, red booked, yellow held, blue selected, grey unavailable
 - Select up to 8 seats, with a live price summary (base + demo fee + GST on fee)
@@ -43,7 +44,10 @@ Open http://localhost:5173
 | Path | Role |
 |---|---|
 | `src/data/types.ts` | Venue / tier / block / category shapes (same shapes the backend will return) |
-| `src/data/mockApi.ts` | **Mock API**: demo venue config, event, deterministic synthetic availability |
+| `src/data/venues/*.json` | Venue definitions (tiers, rows, blocks, prices); read by the website **and** by Blender |
+| `src/data/mockApi.ts` | **Mock API**: demo event, deterministic synthetic availability |
+| `blender/build_stadium.py` | Builds and bakes the stadium shell headless in Blender; see `blender/README.md` |
+| `src/scene/Shell.tsx` | Loads the Blender shell (GLB + lightmaps) and applies the website's materials |
 | `src/data/layout.ts` | Turns any venue config into seat positions (no venue is hard-coded) |
 | `src/scene/*` | React Three Fiber scene: geometry builders, seats (one InstancedMesh per block), camera rig |
 | `src/ui/Overlay.tsx` | Header, side panel, seat card, summary, legend, tooltip |

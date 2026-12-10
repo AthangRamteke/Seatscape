@@ -65,7 +65,7 @@ export function StadiumScene(p: Props) {
       <StreetLamps theme={theme} />
       <City theme={theme} />
       <Floodlights theme={theme} />
-      <Structure venue={p.venue} theme={theme} quality={p.quality} />
+      <Structure venue={p.venue} theme={theme} quality={p.quality} timeOfDay={p.timeOfDay} />
       <BigScreen venue={p.venue} theme={theme} />
       <Players />
       <StandLabelAnchors labels={labels} />

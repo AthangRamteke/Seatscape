@@ -1,5 +1,5 @@
 // Concrete tiers, aisles, facade, LED ribbon, roof — all generated from tier data.
-import { useLayoutEffect, useMemo, useRef } from 'react'
+import { Suspense, useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { ellipsePoint, tierDepth } from '../data/layout'
 import type { VenueConfig } from '../data/types'
@@ -15,41 +15,59 @@ import {
 } from './geometry'
 import { useSurfaceMaterial } from './materials'
 import type { Quality } from './quality'
-import type { SceneTheme } from './theme'
+import { Shell } from './Shell'
+import type { SceneTheme, TimeOfDay } from './theme'
 
 const noRaycast = () => null
 
-export function Structure({ venue, theme, quality }: { venue: VenueConfig; theme: SceneTheme; quality: Quality }) {
-  const concrete = useSurfaceMaterial('concrete', { tile: 3.2, colorStrength: 0.9, normalStrength: 0.9 }, { vertexColors: true, roughness: 0.92, side: THREE.DoubleSide, envMapIntensity: 0.4 }, quality)
+interface StructureProps {
+  venue: VenueConfig
+  theme: SceneTheme
+  quality: Quality
+  timeOfDay: TimeOfDay
+}
+
+/**
+ * The stadium building. If the venue has a Blender-built shell (GLB) it is used;
+ * while it loads, or if it fails, the code-generated shell is shown instead.
+ * Lights, LED boards, glazing and aisle stairs are always drawn in code.
+ */
+export function Structure({ venue, theme, quality, timeOfDay }: StructureProps) {
+  const generated = <GeneratedShell venue={venue} quality={quality} />
+  return (
+    <group>
+      {venue.shell ? (
+        <Suspense fallback={generated}>
+          <Shell url={venue.shell.url} quality={quality} timeOfDay={timeOfDay} fallback={generated} />
+        </Suspense>
+      ) : (
+        generated
+      )}
+      <Overlays venue={venue} theme={theme} quality={quality} />
+    </group>
+  )
+}
+
+/** Emissive and decorative parts drawn in code on top of either shell. */
+function Overlays({ venue, theme, quality }: { venue: VenueConfig; theme: SceneTheme; quality: Quality }) {
   const aisleMat = useSurfaceMaterial('concrete', { tile: 2.4, colorStrength: 0.7, normalStrength: 0.6 }, { vertexColors: true, roughness: 0.9, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }, quality)
-  const roofMat = useSurfaceMaterial('metal', { tile: 5, colorStrength: 0.45, normalStrength: 1, roughStrength: 0.6 }, { vertexColors: true, roughness: 0.55, metalness: 0.25, side: THREE.DoubleSide }, quality)
-  const tiers = useMemo(
+  const aisles = useMemo(
     () =>
-      venue.tiers.map((t, i) => {
-        // aisles sit on block boundaries
+      venue.tiers.map((t) => {
         const edges = [...new Set(venue.blocks.filter((b) => b.tierId === t.id).map((b) => b.startDeg))]
-        return {
-          id: t.id,
-          geo: buildTierStructure(t, i > 0),
-          aisles: buildAisles(t, edges, venue.aisleDeg * 0.7),
-        }
+        return { id: t.id, geo: buildAisles(t, edges, venue.aisleDeg * 0.7) }
       }),
     [venue],
   )
   const outer = venue.tiers[venue.tiers.length - 1]
-  const roof = useMemo(() => buildRoof(outer), [outer])
   const roofLights = useMemo(() => buildRoofLights(outer), [outer])
   const glass = useMemo(() => buildFacadeGlass(outer), [outer])
   const ribbon = useMemo(() => buildLedRibbon(outer), [outer])
   const ledTex = useMemo(() => makeLedTexture(64), [])
-
   return (
     <group>
-      {tiers.map((t) => (
-        <group key={t.id}>
-          <mesh geometry={t.geo} material={concrete} castShadow receiveShadow raycast={noRaycast} />
-          <mesh geometry={t.aisles} material={aisleMat} receiveShadow raycast={noRaycast} />
-        </group>
+      {aisles.map((a) => (
+        <mesh key={a.id} geometry={a.geo} material={aisleMat} receiveShadow raycast={noRaycast} />
       ))}
       <mesh geometry={ribbon} raycast={noRaycast}>
         <meshStandardMaterial map={ledTex} emissiveMap={ledTex} emissive="#ffffff" emissiveIntensity={theme.led} side={THREE.DoubleSide} />
@@ -64,10 +82,30 @@ export function Structure({ venue, theme, quality }: { venue: VenueConfig; theme
           side={THREE.DoubleSide}
         />
       </mesh>
-      <mesh geometry={roof} material={roofMat} castShadow receiveShadow raycast={noRaycast} />
       <mesh geometry={roofLights} raycast={noRaycast}>
         <meshStandardMaterial color="#fffaf0" emissive="#fff3d6" emissiveIntensity={theme.floodPanel * 0.6} side={THREE.DoubleSide} />
       </mesh>
+    </group>
+  )
+}
+
+/** The original code-generated shell: terraces, roof, fins, trusses. */
+function GeneratedShell({ venue, quality }: { venue: VenueConfig; quality: Quality }) {
+  const concrete = useSurfaceMaterial('concrete', { tile: 3.2, colorStrength: 0.9, normalStrength: 0.9 }, { vertexColors: true, roughness: 0.92, side: THREE.DoubleSide, envMapIntensity: 0.4 }, quality)
+  const roofMat = useSurfaceMaterial('metal', { tile: 5, colorStrength: 0.45, normalStrength: 1, roughStrength: 0.6 }, { vertexColors: true, roughness: 0.55, metalness: 0.25, side: THREE.DoubleSide }, quality)
+  const tiers = useMemo(
+    () =>
+      venue.tiers.map((t, i) => ({ id: t.id, geo: buildTierStructure(t, i > 0) })),
+    [venue],
+  )
+  const outer = venue.tiers[venue.tiers.length - 1]
+  const roof = useMemo(() => buildRoof(outer), [outer])
+  return (
+    <group>
+      {tiers.map((t) => (
+        <mesh key={t.id} geometry={t.geo} material={concrete} castShadow receiveShadow raycast={noRaycast} />
+      ))}
+      <mesh geometry={roof} material={roofMat} castShadow receiveShadow raycast={noRaycast} />
       <FacadeFins venue={venue} quality={quality} />
       <RoofTrusses venue={venue} />
     </group>

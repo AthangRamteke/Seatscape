@@ -1,0 +1,361 @@
+{
+  "_comment": "Demo venue, layout inspired by a compact Mumbai cricket ground (field ~141 m across, from OpenStreetMap). Fictional name and stands. Read by the website (mockApi.ts) and by blender/build_stadium.py.",
+  "id": "marine-drive-oval",
+  "name": "Marine Drive Oval",
+  "city": "Mumbai",
+  "field": {
+    "a": 72,
+    "b": 70,
+    "boundaryA": 64,
+    "boundaryB": 62
+  },
+  "seatPitch": 0.56,
+  "aisleDeg": 1.6,
+  "tiers": [
+    {
+      "id": "L",
+      "label": "Lower Tier",
+      "innerA": 72,
+      "innerB": 70,
+      "baseHeight": 1.6,
+      "rows": 20,
+      "rowDepth": 0.85,
+      "riser": 0.42
+    },
+    {
+      "id": "U",
+      "label": "Upper Tier",
+      "innerA": 91,
+      "innerB": 89,
+      "baseHeight": 16,
+      "rows": 16,
+      "rowDepth": 0.9,
+      "riser": 0.56
+    }
+  ],
+  "categories": [
+    {
+      "id": "pavilion",
+      "label": "Pavilion",
+      "price": 4500,
+      "color": "#b8862b"
+    },
+    {
+      "id": "lower-square",
+      "label": "Lower · Square",
+      "price": 2200,
+      "color": "#b3242b"
+    },
+    {
+      "id": "lower-straight",
+      "label": "Lower · Straight",
+      "price": 1800,
+      "color": "#c8343a"
+    },
+    {
+      "id": "pavilion-upper",
+      "label": "Pavilion Upper",
+      "price": 1500,
+      "color": "#7a5a1f"
+    },
+    {
+      "id": "upper",
+      "label": "Upper Tier",
+      "price": 900,
+      "color": "#1f4fa0"
+    }
+  ],
+  "shell": {
+    "url": "/models/marine-drive-oval/shell.glb"
+  },
+  "blocks": [
+    {
+      "id": "101",
+      "name": "Block 101",
+      "stand": "North Stand",
+      "tierId": "L",
+      "startDeg": -45.0,
+      "endDeg": -22.5,
+      "categoryId": "lower-straight"
+    },
+    {
+      "id": "102",
+      "name": "Block 102",
+      "stand": "North Stand",
+      "tierId": "L",
+      "startDeg": -22.5,
+      "endDeg": 0.0,
+      "categoryId": "lower-straight"
+    },
+    {
+      "id": "103",
+      "name": "Block 103",
+      "stand": "North Stand",
+      "tierId": "L",
+      "startDeg": 0.0,
+      "endDeg": 22.5,
+      "categoryId": "lower-straight"
+    },
+    {
+      "id": "104",
+      "name": "Block 104",
+      "stand": "North Stand",
+      "tierId": "L",
+      "startDeg": 22.5,
+      "endDeg": 45.0,
+      "categoryId": "lower-straight"
+    },
+    {
+      "id": "105",
+      "name": "Block 105",
+      "stand": "Station End Stand",
+      "tierId": "L",
+      "startDeg": 45.0,
+      "endDeg": 67.5,
+      "categoryId": "lower-square"
+    },
+    {
+      "id": "106",
+      "name": "Block 106",
+      "stand": "Station End Stand",
+      "tierId": "L",
+      "startDeg": 67.5,
+      "endDeg": 90.0,
+      "categoryId": "lower-square"
+    },
+    {
+      "id": "107",
+      "name": "Block 107",
+      "stand": "Station End Stand",
+      "tierId": "L",
+      "startDeg": 90.0,
+      "endDeg": 112.5,
+      "categoryId": "lower-square"
+    },
+    {
+      "id": "108",
+      "name": "Block 108",
+      "stand": "Station End Stand",
+      "tierId": "L",
+      "startDeg": 112.5,
+      "endDeg": 135.0,
+      "categoryId": "lower-square"
+    },
+    {
+      "id": "109",
+      "name": "Block 109",
+      "stand": "South Stand",
+      "tierId": "L",
+      "startDeg": 135.0,
+      "endDeg": 157.5,
+      "categoryId": "lower-straight"
+    },
+    {
+      "id": "110",
+      "name": "Block 110",
+      "stand": "South Stand",
+      "tierId": "L",
+      "startDeg": 157.5,
+      "endDeg": 180.0,
+      "categoryId": "lower-straight"
+    },
+    {
+      "id": "111",
+      "name": "Block 111",
+      "stand": "South Stand",
+      "tierId": "L",
+      "startDeg": 180.0,
+      "endDeg": 202.5,
+      "categoryId": "lower-straight"
+    },
+    {
+      "id": "112",
+      "name": "Block 112",
+      "stand": "South Stand",
+      "tierId": "L",
+      "startDeg": 202.5,
+      "endDeg": 225.0,
+      "categoryId": "lower-straight"
+    },
+    {
+      "id": "113",
+      "name": "Block 113",
+      "stand": "Sea End Pavilion",
+      "tierId": "L",
+      "startDeg": 225.0,
+      "endDeg": 247.5,
+      "categoryId": "lower-square"
+    },
+    {
+      "id": "114",
+      "name": "Block 114",
+      "stand": "Sea End Pavilion",
+      "tierId": "L",
+      "startDeg": 247.5,
+      "endDeg": 270.0,
+      "categoryId": "pavilion"
+    },
+    {
+      "id": "115",
+      "name": "Block 115",
+      "stand": "Sea End Pavilion",
+      "tierId": "L",
+      "startDeg": 270.0,
+      "endDeg": 292.5,
+      "categoryId": "pavilion"
+    },
+    {
+      "id": "116",
+      "name": "Block 116",
+      "stand": "Sea End Pavilion",
+      "tierId": "L",
+      "startDeg": 292.5,
+      "endDeg": 315.0,
+      "categoryId": "lower-square"
+    },
+    {
+      "id": "201",
+      "name": "Block 201",
+      "stand": "North Stand",
+      "tierId": "U",
+      "startDeg": -45.0,
+      "endDeg": -22.5,
+      "categoryId": "upper"
+    },
+    {
+      "id": "202",
+      "name": "Block 202",
+      "stand": "North Stand",
+      "tierId": "U",
+      "startDeg": -22.5,
+      "endDeg": 0.0,
+      "categoryId": "upper"
+    },
+    {
+      "id": "203",
+      "name": "Block 203",
+      "stand": "North Stand",
+      "tierId": "U",
+      "startDeg": 0.0,
+      "endDeg": 22.5,
+      "categoryId": "upper"
+    },
+    {
+      "id": "204",
+      "name": "Block 204",
+      "stand": "North Stand",
+      "tierId": "U",
+      "startDeg": 22.5,
+      "endDeg": 45.0,
+      "categoryId": "upper"
+    },
+    {
+      "id": "205",
+      "name": "Block 205",
+      "stand": "Station End Stand",
+      "tierId": "U",
+      "startDeg": 45.0,
+      "endDeg": 67.5,
+      "categoryId": "upper"
+    },
+    {
+      "id": "206",
+      "name": "Block 206",
+      "stand": "Station End Stand",
+      "tierId": "U",
+      "startDeg": 67.5,
+      "endDeg": 90.0,
+      "categoryId": "upper"
+    },
+    {
+      "id": "207",
+      "name": "Block 207",
+      "stand": "Station End Stand",
+      "tierId": "U",
+      "startDeg": 90.0,
+      "endDeg": 112.5,
+      "categoryId": "upper"
+    },
+    {
+      "id": "208",
+      "name": "Block 208",
+      "stand": "Station End Stand",
+      "tierId": "U",
+      "startDeg": 112.5,
+      "endDeg": 135.0,
+      "categoryId": "upper"
+    },
+    {
+      "id": "209",
+      "name": "Block 209",
+      "stand": "South Stand",
+      "tierId": "U",
+      "startDeg": 135.0,
+      "endDeg": 157.5,
+      "categoryId": "upper"
+    },
+    {
+      "id": "210",
+      "name": "Block 210",
+      "stand": "South Stand",
+      "tierId": "U",
+      "startDeg": 157.5,
+      "endDeg": 180.0,
+      "categoryId": "upper"
+    },
+    {
+      "id": "211",
+      "name": "Block 211",
+      "stand": "South Stand",
+      "tierId": "U",
+      "startDeg": 180.0,
+      "endDeg": 202.5,
+      "categoryId": "upper"
+    },
+    {
+      "id": "212",
+      "name": "Block 212",
+      "stand": "South Stand",
+      "tierId": "U",
+      "startDeg": 202.5,
+      "endDeg": 225.0,
+      "categoryId": "upper"
+    },
+    {
+      "id": "213",
+      "name": "Block 213",
+      "stand": "Sea End Pavilion",
+      "tierId": "U",
+      "startDeg": 225.0,
+      "endDeg": 247.5,
+      "categoryId": "upper"
+    },
+    {
+      "id": "214",
+      "name": "Block 214",
+      "stand": "Sea End Pavilion",
+      "tierId": "U",
+      "startDeg": 247.5,
+      "endDeg": 270.0,
+      "categoryId": "pavilion-upper"
+    },
+    {
+      "id": "215",
+      "name": "Block 215",
+      "stand": "Sea End Pavilion",
+      "tierId": "U",
+      "startDeg": 270.0,
+      "endDeg": 292.5,
+      "categoryId": "pavilion-upper"
+    },
+    {
+      "id": "216",
+      "name": "Block 216",
+      "stand": "Sea End Pavilion",
+      "tierId": "U",
+      "startDeg": 292.5,
+      "endDeg": 315.0,
+      "categoryId": "upper"
+    }
+  ]
+}
